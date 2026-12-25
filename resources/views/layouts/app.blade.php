@@ -18,22 +18,57 @@
     {{-- Navbar Editorial Minimalis --}}
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/[0.07]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-4 py-4">
-                {{-- Brand Wordmark --}}
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-forest text-white group-hover:bg-forest-dark transition">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:items-center sm:justify-between gap-x-2 gap-y-2.5 sm:gap-4 py-3 sm:py-4">
+                {{-- Brand Wordmark (selalu di kiri atas) --}}
+                <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group sm:shrink-0">
+                    <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-forest text-white group-hover:bg-forest-dark transition">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L12 4 3 20Zm9-7v7" />
                         </svg>
                     </span>
-                    <div class="leading-none">
-                        <span class="block text-[17px] font-extrabold tracking-[-0.03em] text-ink">CAMP RENT</span>
-                        <span class="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Outdoor Equipment</span>
+                    <div class="leading-none min-w-0">
+                        <span class="block text-[15px] sm:text-[17px] font-extrabold tracking-[-0.03em] text-ink truncate">CAMP RENT</span>
+                        <span class="mt-0.5 block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-muted truncate">Outdoor Equipment</span>
                     </div>
                 </a>
 
-                {{-- Search Bar Minimalis --}}
-                <form action="{{ route('home') }}#katalog" method="GET" class="order-3 w-full sm:order-2 sm:w-auto sm:flex-1 sm:max-w-md">
+                {{-- Navigasi & Keranjang (selalu sejajar di kanan atas pada semua HP) --}}
+                <div class="flex items-center justify-end gap-2.5 sm:gap-5 shrink-0 sm:order-3">
+                    <a
+                        href="{{ route('home') }}#katalog"
+                        class="hidden md:inline-block text-sm font-medium text-muted hover:text-ink transition"
+                    >
+                        Katalog
+                    </a>
+
+                    @auth
+                        <a
+                            href="{{ route('admin.dashboard') }}"
+                            class="text-xs sm:text-sm font-semibold text-forest hover:underline transition whitespace-nowrap"
+                        >
+                            Admin
+                        </a>
+                    @endauth
+
+                    <a
+                        href="{{ route('cart.index') }}"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-black/10 bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold text-ink hover:border-forest hover:text-forest transition whitespace-nowrap"
+                    >
+                        <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                        </svg>
+                        <span>Keranjang</span>
+                        <span
+                            id="navbar-cart-badge"
+                            class="{{ $cartCount > 0 ? 'inline-flex' : 'hidden' }} min-w-5 h-5 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-bold text-white tabular-nums"
+                        >
+                            {{ $cartCount }}
+                        </span>
+                    </a>
+                </div>
+
+                {{-- Search Bar (baris 2 full-width di HP, tengah di Desktop) --}}
+                <form action="{{ route('home') }}#katalog" method="GET" class="col-span-2 sm:flex-1 sm:max-w-md sm:order-2">
                     <div class="relative flex items-center">
                         <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-muted">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -44,8 +79,8 @@
                             type="text"
                             name="cari"
                             value="{{ request('cari') }}"
-                            placeholder="Cari tenda, tas, carrier, kompor, matras..."
-                            class="w-full rounded-full border border-transparent bg-[#F4F3EE] py-2.5 pl-10 {{ request('cari') ? 'pr-24' : 'pr-16' }} text-sm text-ink placeholder:text-[#8A918C] focus:border-forest/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/15 transition"
+                            placeholder="Cari tenda, tas, carrier, kompor..."
+                            class="w-full rounded-full border border-transparent bg-[#F4F3EE] py-2 sm:py-2.5 pl-10 {{ request('cari') ? 'pr-24' : 'pr-16' }} text-sm text-ink placeholder:text-[#8A918C] focus:border-forest/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/15 transition"
                         >
                         @if (request('cari'))
                             <a
@@ -64,41 +99,6 @@
                         </button>
                     </div>
                 </form>
-
-                {{-- Navigasi & Keranjang --}}
-                <div class="order-2 sm:order-3 flex items-center gap-5">
-                    <a
-                        href="{{ route('home') }}#katalog"
-                        class="hidden md:inline-block text-sm font-medium text-muted hover:text-ink transition"
-                    >
-                        Katalog
-                    </a>
-
-                    @auth
-                        <a
-                            href="{{ route('admin.dashboard') }}"
-                            class="text-sm font-semibold text-forest hover:underline transition"
-                        >
-                            Panel Admin
-                        </a>
-                    @endauth
-
-                    <a
-                        href="{{ route('cart.index') }}"
-                        class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-forest hover:text-forest transition"
-                    >
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
-                        </svg>
-                        <span>Keranjang</span>
-                        <span
-                            id="navbar-cart-badge"
-                            class="{{ $cartCount > 0 ? 'inline-flex' : 'hidden' }} min-w-5 h-5 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-bold text-white tabular-nums"
-                        >
-                            {{ $cartCount }}
-                        </span>
-                    </a>
-                </div>
             </div>
         </div>
     </header>

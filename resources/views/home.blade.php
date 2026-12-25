@@ -4,8 +4,8 @@
 
 @section('content')
     {{-- Hero Editorial dengan Foto Outdoor Lokal --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div class="relative overflow-hidden rounded-[24px] bg-forest-dark min-h-[380px] sm:min-h-[450px] flex items-end">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div class="relative overflow-hidden rounded-2xl sm:rounded-[24px] bg-forest-dark min-h-[300px] sm:min-h-[450px] flex items-end">
             <img
                 src="{{ asset('images/hero-camping.jpg') }}"
                 alt="Suasana berkemah di hutan pinus"
@@ -13,30 +13,30 @@
             >
             <div class="absolute inset-0 bg-gradient-to-t from-[#0D1A14]/90 via-[#0D1A14]/45 to-[#0D1A14]/15"></div>
 
-            <div class="relative z-10 w-full p-7 sm:p-12 lg:p-14">
+            <div class="relative z-10 w-full p-5 sm:p-12 lg:p-14">
                 <div class="max-w-2xl">
-                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
+                    <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
                         Katalog Online &bull; Booking Tanpa Antre Chat
                     </p>
-                    <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-[1.1]">
+                    <h1 class="mt-2 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-[1.15] sm:leading-[1.1]">
                         Perlengkapan Siap Jalan untuk Perjalanan Berikutnya.
                     </h1>
-                    <p class="mt-4 max-w-lg text-sm sm:text-base text-white/85 leading-relaxed">
+                    <p class="mt-3 sm:mt-4 max-w-lg text-xs sm:text-base text-white/85 leading-relaxed">
                         Cek ketersediaan stok secara langsung, pesan alat dari katalog, lalu tunjukkan kode booking ke kasir saat pengambilan.
                     </p>
-                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <div class="mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <a
                             href="#katalog"
-                            class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-ink hover:bg-cream transition"
+                            class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-ink hover:bg-cream transition"
                         >
                             <span>Jelajahi Katalog</span>
-                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
                             </svg>
                         </a>
                         <a
                             href="{{ route('cart.index') }}"
-                            class="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition"
+                            class="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition"
                         >
                             Lihat Keranjang
                         </a>
@@ -114,25 +114,30 @@
             </div>
         </div>
 
-        {{-- Filter Kategori Editorial --}}
-        <div class="mt-6 mb-8 flex flex-wrap items-center gap-2">
+        {{-- Filter Kategori: Swipe Horizontal 1 Baris di Mobile, Wrap Rapi di Desktop --}}
+        <div
+            id="category-pills-bar"
+            class="mt-5 mb-6 sm:mt-6 sm:mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar py-1"
+        >
             <a
                 href="{{ route('home') }}#katalog"
-                class="rounded-full px-4 py-2 text-xs font-semibold transition {{ $kategori === null && $cari === '' ? 'bg-forest text-white' : 'bg-[#F4F3EE] text-ink hover:bg-warm-border' }}"
+                @if ($kategori === null && $cari === '') data-active-pill @endif
+                class="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition {{ $kategori === null && $cari === '' ? 'bg-forest text-white shadow-xs' : 'bg-[#F4F3EE] text-ink hover:bg-warm-border' }}"
             >
                 Semua
             </a>
             @foreach ($categories as $cat)
                 <a
                     href="{{ route('home', ['kategori' => $cat->id]) }}#katalog"
-                    class="rounded-full px-4 py-2 text-xs font-semibold transition {{ $kategori === $cat->id ? 'bg-forest text-white' : 'bg-[#F4F3EE] text-ink hover:bg-warm-border' }}"
+                    @if ($kategori === $cat->id) data-active-pill @endif
+                    class="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition {{ $kategori === $cat->id ? 'bg-forest text-white shadow-xs' : 'bg-[#F4F3EE] text-ink hover:bg-warm-border' }}"
                 >
                     {{ $cat->nama }}
                 </a>
             @endforeach
         </div>
 
-        {{-- Grid Produk Minimalis --}}
+        {{-- Grid Produk Minimalis (2 Kolom Rapi di HP, 4 Kolom di Desktop) --}}
         @if ($items->isEmpty())
             <div class="rounded-2xl border border-warm-border bg-cream/50 px-6 py-16 text-center">
                 <p class="text-base font-bold text-ink">Barang tidak ditemukan</p>
@@ -145,13 +150,13 @@
                 </a>
             </div>
         @else
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-6 sm:gap-y-10">
                 @foreach ($items as $item)
                     <article class="group flex flex-col">
                         {{-- Frame Foto Studio 4:3 --}}
                         <a
                             href="{{ route('items.show', $item) }}"
-                            class="relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sand"
+                            class="relative block aspect-[4/3] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-sand"
                         >
                             @if ($item->foto)
                                 <img
@@ -162,7 +167,7 @@
                                 >
                             @else
                                 <div class="flex h-full w-full items-center justify-center text-[#A3A198]">
-                                    <svg class="h-11 w-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
+                                    <svg class="h-10 w-10 sm:h-11 sm:w-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L12 4 3 20Zm9-7v7" />
                                     </svg>
                                 </div>
@@ -170,47 +175,47 @@
 
                             {{-- Hanya tampilkan label jika stok habis atau menipis --}}
                             @if ($item->stok === 0)
-                                <span class="absolute top-3 left-3 rounded-full bg-ink/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
+                                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 rounded-full bg-ink/85 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-semibold tracking-wide text-white">
                                     Habis
                                 </span>
                             @elseif ($item->stok <= 3)
-                                <span class="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-amber-accent shadow-xs backdrop-blur-xs">
-                                    Tersisa {{ $item->stok }}
+                                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 rounded-full bg-white/90 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-amber-accent shadow-xs backdrop-blur-xs">
+                                    Sisa {{ $item->stok }}
                                 </span>
                             @endif
                         </a>
 
                         {{-- Info Produk Bersih --}}
-                        <div class="mt-3.5 flex flex-1 flex-col">
-                            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-muted">
-                                <span class="uppercase tracking-[0.08em]">{{ $item->category?->nama ?? '-' }}</span>
+                        <div class="mt-2.5 sm:mt-3.5 flex flex-1 flex-col">
+                            <div class="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-semibold text-muted">
+                                <span class="uppercase tracking-[0.06em] truncate">{{ $item->category?->nama ?? '-' }}</span>
                                 @if ($item->stok > 0)
-                                    <span class="tabular-nums">Stok {{ $item->stok }}</span>
+                                    <span class="tabular-nums shrink-0">Stok {{ $item->stok }}</span>
                                 @endif
                             </div>
 
                             <a
                                 href="{{ route('items.show', $item) }}"
-                                class="mt-1.5 text-[15px] font-bold leading-snug text-ink group-hover:text-forest transition line-clamp-2"
+                                class="mt-1 sm:mt-1.5 text-[13px] sm:text-[15px] font-bold leading-snug text-ink group-hover:text-forest transition line-clamp-2"
                             >
                                 {{ $item->nama }}
                             </a>
 
-                            <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+                            <div class="mt-auto pt-3 sm:pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2">
                                 <div class="leading-none">
-                                    <span class="text-base font-extrabold text-ink tabular-nums">
+                                    <span class="text-sm sm:text-base font-extrabold text-ink tabular-nums">
                                         Rp{{ number_format($item->harga, 0, ',', '.') }}
                                     </span>
-                                    <span class="text-xs font-medium text-muted">/hari</span>
+                                    <span class="text-[11px] sm:text-xs font-medium text-muted">/hari</span>
                                 </div>
 
                                 @if ($item->stok > 0)
-                                    <form action="{{ route('cart.add', $item) }}" method="POST" data-ajax-cart>
+                                    <form action="{{ route('cart.add', $item) }}" method="POST" data-ajax-cart class="w-full sm:w-auto">
                                         @csrf
                                         <input type="hidden" name="jumlah" value="1">
                                         <button
                                             type="submit"
-                                            class="cursor-pointer rounded-full bg-forest px-3.5 py-2 text-xs font-semibold text-white hover:bg-forest-dark transition"
+                                            class="w-full sm:w-auto cursor-pointer rounded-full bg-forest px-3 py-2 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-forest-dark transition"
                                         >
                                             + Keranjang
                                         </button>
@@ -219,7 +224,7 @@
                                     <button
                                         type="button"
                                         disabled
-                                        class="cursor-not-allowed rounded-full bg-[#F1F1EE] px-3.5 py-2 text-xs font-semibold text-[#9CA3AF]"
+                                        class="w-full sm:w-auto cursor-not-allowed rounded-full bg-[#F1F1EE] px-3 py-2 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-[#9CA3AF]"
                                     >
                                         Habis
                                     </button>
@@ -230,9 +235,18 @@
                 @endforeach
             </div>
 
-            <div class="mt-12">
+            <div class="mt-10 sm:mt-12">
                 {{ $items->links() }}
             </div>
         @endif
     </section>
+
+    <script>
+        (function () {
+            const activePill = document.querySelector('#category-pills-bar [data-active-pill]');
+            if (activePill && window.innerWidth < 640) {
+                activePill.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+            }
+        })();
+    </script>
 @endsection
