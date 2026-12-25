@@ -4,8 +4,16 @@
 
 @section('content')
     <div class="mb-6">
-        <a href="{{ route('admin.items.index') }}" class="text-sm font-medium text-forest hover:underline">&larr; Kembali ke Daftar Barang</a>
-        <h1 class="mt-2 text-2xl font-bold text-[#1F2937]">Tambah Barang</h1>
+        <a
+            href="{{ route('admin.items.index') }}"
+            class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-forest hover:text-forest transition"
+        >
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            <span>Kembali ke Daftar Barang</span>
+        </a>
+        <h1 class="mt-3 text-2xl font-bold text-[#1F2937]">Tambah Barang</h1>
     </div>
 
     <div class="max-w-2xl rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-xs">

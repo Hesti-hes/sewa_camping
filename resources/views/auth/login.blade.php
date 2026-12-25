@@ -126,10 +126,6 @@
                         Masuk
                     </button>
                 </form>
-
-                <p class="mt-8 text-xs text-muted">
-                    <a href="{{ route('home') }}" class="font-semibold text-forest hover:underline">&larr; Kembali ke Katalog Publik</a>
-                </p>
             </div>
         </div>
     </div>

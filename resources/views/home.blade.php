@@ -14,15 +14,15 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#0D1A14]/90 via-[#0D1A14]/45 to-[#0D1A14]/15"></div>
 
             <div class="relative z-10 w-full p-5 sm:p-12 lg:p-14">
-                <div class="max-w-2xl">
-                    <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
-                        Katalog Online &bull; Booking Tanpa Antre Chat
+                <div class="max-w-xl">
+                    <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-white/80">
+                        Katalog &amp; Booking Online
                     </p>
-                    <h1 class="mt-2 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-[1.15] sm:leading-[1.1]">
-                        Perlengkapan Siap Jalan untuk Perjalanan Berikutnya.
+                    <h1 class="mt-2 sm:mt-3 text-[22px] sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-white leading-[1.18] sm:leading-[1.1] text-balance">
+                        Alat Camping Siap Jalan untuk Trip Berikutnya.
                     </h1>
-                    <p class="mt-3 sm:mt-4 max-w-lg text-xs sm:text-base text-white/85 leading-relaxed">
-                        Cek ketersediaan stok secara langsung, pesan alat dari katalog, lalu tunjukkan kode booking ke kasir saat pengambilan.
+                    <p class="mt-2.5 sm:mt-4 max-w-md text-xs sm:text-base text-white/85 leading-relaxed">
+                        Cek stok langsung, booking dari katalog, lalu tunjukkan kode ke kasir saat pengambilan.
                     </p>
                     <div class="mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <a

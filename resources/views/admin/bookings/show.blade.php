@@ -20,10 +20,16 @@
 
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-            <a href="{{ route('admin.bookings.index') }}" class="text-sm font-medium text-forest hover:underline">
-                &larr; Kembali ke Daftar Booking
+            <a
+                href="{{ route('admin.bookings.index') }}"
+                class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-forest hover:text-forest transition"
+            >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                </svg>
+                <span>Kembali ke Daftar Booking</span>
             </a>
-            <div class="mt-2 flex flex-wrap items-center gap-3">
+            <div class="mt-3 flex flex-wrap items-center gap-3">
                 <h1 class="text-2xl font-bold font-mono text-[#1F2937]">{{ $booking->kode_booking }}</h1>
                 <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold capitalize {{ $badgeClasses[$booking->status] ?? 'bg-gray-100 text-gray-700' }}">
                     {{ $booking->status }}
