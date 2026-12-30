@@ -123,7 +123,7 @@
                             <td class="px-5 py-3.5 text-[#4B5563]">
                                 <p>{{ $booking->tanggal_ambil->format('d/m/Y') }} &ndash; {{ $booking->tanggal_kembali->format('d/m/Y') }}</p>
                                 <p class="text-xs text-[#6B7280]">
-                                    {{ rtrim(rtrim(number_format($booking->lama_sewa, 1, ',', ''), '0'), ',') }} hari hitungan
+                                    {{ rtrim(rtrim(number_format($booking->lama_sewa, 1, ',', ''), '0'), ',') }} hari
                                 </p>
                             </td>
                             <td class="px-5 py-3.5 font-semibold text-[#1F2937] tabular-nums">

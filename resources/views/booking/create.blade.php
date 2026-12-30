@@ -167,7 +167,7 @@
                         <span class="font-semibold text-ink tabular-nums">Rp{{ number_format($totalPerHari, 0, ',', '.') }}</span>
                     </div>
                     <div class="flex justify-between text-muted">
-                        <span>Lama sewa dihitung</span>
+                        <span>Lama sewa</span>
                         <span id="preview-lama-sewa" class="font-semibold text-ink tabular-nums">1 hari</span>
                     </div>
                 </div>
@@ -180,7 +180,7 @@
                 </div>
 
                 <p class="mt-3 text-[11px] leading-relaxed text-muted">
-                    Aturan toko: 1 hari hitungan = paket 2 hari 1 malam. Setiap tambahan 1 hari menambah +0,5 hari hitungan.
+                    Aturan toko: lama sewa dihitung per hari berdasarkan selisih tanggal ambil dan tanggal kembali (minimal 1 hari).
                 </p>
             </aside>
         </div>
@@ -206,11 +206,10 @@
                     return;
                 }
 
-                const selisih = Math.max(diffDays, 1);
-                const lamaSewa = 1 + (selisih - 1) * 0.5;
-                const total = Math.round(totalPerHari * lamaSewa);
+                const lamaSewa = Math.max(diffDays, 1);
+                const total = totalPerHari * lamaSewa;
 
-                elLamaSewa.textContent = lamaSewa.toString().replace('.', ',') + ' hari';
+                elLamaSewa.textContent = lamaSewa + ' hari';
                 elTotal.textContent = 'Rp' + total.toLocaleString('id-ID');
             }
 

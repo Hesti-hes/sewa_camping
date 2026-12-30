@@ -52,7 +52,7 @@
                     <span class="text-3xl font-extrabold text-ink tabular-nums">
                         Rp{{ number_format($item->harga, 0, ',', '.') }}
                     </span>
-                    <span class="text-sm text-muted">/ hari (paket 2 hari 1 malam)</span>
+                    <span class="text-sm text-muted">/ hari</span>
                 </div>
 
                 {{-- Status Stok --}}
@@ -116,7 +116,7 @@
 
                 {{-- Info Ringkas Aturan Toko --}}
                 <div class="mt-8 rounded-2xl bg-cream/75 border border-warm-border p-4 space-y-2 text-xs text-muted">
-                    <p><strong class="text-ink">Hitungan sewa:</strong> 1 hari hitungan = 2 hari 1 malam; tiap tambahan 1 hari = +0,5 hari.</p>
+                    <p><strong class="text-ink">Hitungan sewa:</strong> Per hari berdasarkan selisih tanggal ambil dan kembali (minimal 1 hari), tanpa hitungan jam.</p>
                     <p><strong class="text-ink">Pembayaran:</strong> Langsung di kasir toko (jam buka 08.00–21.00) dengan membawa kode booking &amp; jaminan asli.</p>
                 </div>
             </div>

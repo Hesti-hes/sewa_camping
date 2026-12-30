@@ -174,7 +174,8 @@ class CampRentFlowTest extends TestCase
             'tanggal_kembali' => now()->addDays(15)->toDateString(),
         ])->assertSessionHasErrors('tanggal_kembali');
 
-        // Contoh PRD: Carrier Rp18.000 x 2 + Matras Rp3.000 x 3, selisih 2 hari -> 1,5 hari = Rp67.500
+        // Contoh hitungan per hari: Carrier Rp18.000 x 2 + Matras Rp3.000 x 3 = Rp45.000/hari
+        // Selisih 2 hari -> 2 hari = Rp90.000
         $response = $this->withSession([
             'cart' => [
                 $this->carrier->id => ['item_id' => $this->carrier->id, 'jumlah' => 2],
@@ -193,8 +194,8 @@ class CampRentFlowTest extends TestCase
 
         $response->assertRedirect(route('booking.success', $booking1->kode_booking));
         $this->assertSame($expectedPrefix . '001', $booking1->kode_booking);
-        $this->assertEquals(1.5, $booking1->lama_sewa);
-        $this->assertSame(67500, $booking1->total_harga);
+        $this->assertEquals(2.0, $booking1->lama_sewa);
+        $this->assertSame(90000, $booking1->total_harga);
         $this->assertSame('dipesan', $booking1->status);
         $this->assertSame(3, $this->carrier->fresh()->stok); // 5 - 2
         $this->assertSame(9, $this->matras->fresh()->stok);  // 12 - 3
@@ -206,7 +207,7 @@ class CampRentFlowTest extends TestCase
             ->assertSee($booking1->kode_booking)
             ->assertSee('Tunjukkan kode ini ke kasir');
 
-        // Booking kedua di hari sama -> nomor urut 002, selisih 3 hari -> 2 hari
+        // Booking kedua di hari sama -> nomor urut 002, selisih 3 hari -> 3 hari = Rp135.000
         $this->withSession([
             'cart' => [
                 $this->carrier->id => ['item_id' => $this->carrier->id, 'jumlah' => 2],
@@ -222,8 +223,8 @@ class CampRentFlowTest extends TestCase
 
         $booking2 = Booking::orderByDesc('id')->firstOrFail();
         $this->assertSame($expectedPrefix . '002', $booking2->kode_booking);
-        $this->assertEquals(2.0, $booking2->lama_sewa);
-        $this->assertSame(90000, $booking2->total_harga);
+        $this->assertEquals(3.0, $booking2->lama_sewa);
+        $this->assertSame(135000, $booking2->total_harga);
         $this->assertSame(1, $this->carrier->fresh()->stok); // 3 - 2
 
         // Stok tidak cukup saat Simpan Booking (tinggal 1, minta 2) -> ditolak & stok tetap 1

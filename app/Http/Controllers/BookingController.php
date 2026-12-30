@@ -76,11 +76,9 @@ class BookingController extends Controller
         $tanggalAmbil = Carbon::parse($validated['tanggal_ambil'])->startOfDay();
         $tanggalKembali = Carbon::parse($validated['tanggal_kembali'])->startOfDay();
 
-        // Rumus PRD Bagian 7:
-        // selisih = max(tanggal_kembali - tanggal_ambil, 1)
-        // lama_sewa = 1 + (selisih - 1) * 0.5
-        $selisih = max((int) $tanggalAmbil->diffInDays($tanggalKembali), 1);
-        $lamaSewa = 1 + ($selisih - 1) * 0.5;
+        // Aturan hitung harga per hari:
+        // lama_sewa = max(tanggal_kembali - tanggal_ambil, 1)
+        $lamaSewa = max((int) $tanggalAmbil->diffInDays($tanggalKembali), 1);
 
         try {
             $booking = DB::transaction(function () use ($cart, $validated, $tanggalAmbil, $tanggalKembali, $lamaSewa) {

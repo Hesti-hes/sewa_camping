@@ -68,7 +68,7 @@
                         </p>
                     </div>
                     <div>
-                        <p class="text-xs text-[#6B7280]">Lama Sewa Dihitung</p>
+                        <p class="text-xs text-[#6B7280]">Lama Sewa</p>
                         <p class="mt-0.5 font-semibold text-[#1F2937]">
                             {{ rtrim(rtrim(number_format($booking->lama_sewa, 1, ',', ''), '0'), ',') }} hari
                         </p>
